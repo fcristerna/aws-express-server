@@ -24,7 +24,8 @@ router.get('/api/datos', (req,res)=>{
 
     
     router.get('/nombre', (req, res) => {
-        res.send(nombre);
+        res.send(`<center><h1>${nombre}</h1></center><br><hr>`);
+
       });
       
 
