@@ -5,7 +5,7 @@ import router from './router/index.js';
 // variables, objetos o constantes
 
 const app = express();
-const PUERTO = 3001;
+const PUERTO = 5000;
 
 // usar el objeto router
 app.use('/', router);
