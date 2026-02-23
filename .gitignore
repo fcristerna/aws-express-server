@@ -1,1 +1,2 @@
-miservidor.pem
+*.pem
+node_modules/

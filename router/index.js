@@ -4,7 +4,6 @@ import fs from 'fs'
 const router = express.Router();
 
 // leer alumnos.json
-const datos = JSON.parse(fs.readFileSync('alumnos.json','utf-8'));
 
 
 

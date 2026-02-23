@@ -9,7 +9,7 @@ import { fileURLToPath } from 'url';
 // variables, objetos o constantes
 
 const app = express();
-const PUERTO = 5000;
+const PUERTO = 3001;
 
 
 // obtener ruta archivo app.js
