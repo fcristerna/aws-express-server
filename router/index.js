@@ -22,7 +22,7 @@ const nombre = "Fernando Cristerna Aramburo"
 router.get('/', (req, res)=>{
 
     const id = {id:0}
-    res.render('index', {...partialData,...id});
+    res.render('index', {...partialsData,...id});
 })
 
 
