@@ -6,6 +6,8 @@ const router = express.Router();
 // leer alumnos.json
 const datos = JSON.parse(fs.readFileSync('alumnos.json','utf-8'));
 
+
+
 const partialsData = {
     titulo : [ "Home Page", "Listado Alumnos", "Nombre"],
     menu : [
@@ -27,10 +29,9 @@ router.get('/', (req, res)=>{
 
 
 router.get('/api/datos', (req,res)=>{
+    const datos = JSON.parse(fs.readFileSync('alumnos.json','utf-8'));
     res.json(datos);
-        //enviar peticion
-    
-    })
+})
 
 
     
