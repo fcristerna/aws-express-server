@@ -35,10 +35,5 @@ app.listen(PUERTO,()=>{
 })
 
 // peticion get
-app.get('/',(req,res)=>{
 
-    // enviar peticio
-
-    res.send("<center><h1> Hola Mundo </h1> </center> <br> <hr>");
-})
 
