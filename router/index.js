@@ -4,16 +4,27 @@ import fs from 'fs'
 const router = express.Router();
 
 // leer alumnos.json
-const datos = JSON.parse(fs.readFileSync('alumnos.json','utf-8'))
+const datos = JSON.parse(fs.readFileSync('alumnos.json','utf-8'));
+
+const partialsData = {
+    titulo : [ "Home Page", "Listado Alumnos", "Nombre"],
+    menu : [
+        {texto: "API Alumnos", url:"/api/datos"},
+        {texto: "Nombre ", url:"/nombre"}
+    ],
+    year : new Date().getFullYear(),
+    autor : "Fernando Cristerna"
+}
+
 
 const nombre = "Fernando Cristerna Aramburo"
 // peticiones
-router.get('/', (req,res)=>{
+router.get('/', (req, res)=>{
 
-    //enviar peticion
-
-   res.send("<center><h1> Hola Mundo </h1> </center> <br> <hr>");
+    const id = {id:0}
+    res.render('index', {...partialData,...id});
 })
+
 
 router.get('/api/datos', (req,res)=>{
     res.json(datos);
