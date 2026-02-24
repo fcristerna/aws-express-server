@@ -1,0 +1,26 @@
+<%- include ('partials/header.ejs') %>
+
+
+<div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Escuela</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% datos.forEach(alu => { %>
+            <tr>
+                <th><%= alu.id %></th>
+                <td><%= alu.nombre %></td>
+                <td><%= alu.escuela %></td>
+
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include ('partials/footer.ejs') %>
