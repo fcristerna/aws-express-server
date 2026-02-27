@@ -22,31 +22,22 @@ const nombre = "Fernando Cristerna Aramburo"
 // peticiones
 router.get('/', (req, res)=>{
 
-    const id = {id:0}
-    res.render('index', {...partialsData,...id});
-})
-
-router.get('/', (req, res)=>{
-
-    const id = {id:1}
-    res.render('index', {...partialsData,...id});
+    res.locals.partials.id=0;
+    res.render('index');
 })
 
 router.get('/api/datos', (req, res)=>{
 
-    const id = {id:2}
-    res.render('listado', {...partialsData,datos,...id});
+    res.locals.partials.id=1;
+    res.render('listado', {datos});
 })
 
 router.get('/nombre', (req, res)=>{
 
-    const id = {id:3}
-    let nombre = {"nombre": "Luis Fernando Cristerna Aramburo"}
-    res.render('nombre', {...partialsData, ...nombre, ...id});
-})
-
-
-      
+    res.locals.partials.id=2;
+    let nombre = {"nombre": "Fernando Cristerna"};
+    res.render('nombre', nombre);
+});
 
 // exportar el objeto router
 export default router;

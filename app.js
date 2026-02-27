@@ -4,7 +4,7 @@ import router from './router/index.js';
 import path from 'path';
 import ejs from 'ejs';
 import { fileURLToPath } from 'url';
-
+import partialsData from './views/data/partialsdata.js';
 
 // variables, objetos o constantes
 
@@ -22,6 +22,14 @@ app.use(express.static(path.join(__dirname,'public')));
 // usar motor de visitas 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname,'views'));
+
+// usar las variables globales
+app.use((req, res, next)=>{
+    // declarar variable global.
+    res.locals.partials={...partialsData}
+    next();
+    
+})
 
 // usar el objeto router
 app.use('/', router);
