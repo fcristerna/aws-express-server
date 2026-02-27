@@ -23,12 +23,15 @@ app.use(express.static(path.join(__dirname,'public')));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname,'views'));
 
+app.use(express.json());
+app.use(express.urlencoded({extended:true}))
+
 // usar las variables globales
 app.use((req, res, next)=>{
     // declarar variable global.
     res.locals.partials={...partialsData}
     next();
-    
+
 })
 
 // usar el objeto router

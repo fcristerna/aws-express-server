@@ -39,6 +39,26 @@ router.get('/nombre', (req, res)=>{
     res.render('nombre', nombre);
 });
 
+router.get('/registro', (req, res)=>{
+    res.render('registro', {mensaje:""
+        
+    });
+
+});
+
+router.post('/registro', (req, res)=>{
+    // estructurado
+    // const user = req.body.user;
+
+    // destructurado
+    const {name,user,pass,rpass} = req.body;
+    let mensaje = "";
+    if(pass!==rpass) mensaje = "No coincide contraseña";
+    else mensaje = "Se registró con éxito";
+    res.render('registro',{mensaje});
+
+})
+
 // exportar el objeto router
 export default router;
 

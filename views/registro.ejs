@@ -1,0 +1,27 @@
+<%- include('partials/header.ejs') %>
+
+    <body class="bg-secundary container">
+        <form action="/registro" method="post">
+            <div class="container" style="background-color: yellow; color: brown;">
+                <label for="">Nombre</label> <input type="text" name="name" required> <br>
+                <label for="">Usuario</label> <input type="text" name="user" required> <br>
+                <label for="">password</label> <input type="password" name="pass" required> <br>
+                <label for="">Reescribir pass</label> <input type="password" name="rpass" required> <br>
+                <hr>
+                <button type="submit">Enviar Información</button> <button type="reset">Limpiar</button>
+
+
+
+
+            </div>
+        </form>
+
+        <div>
+            <p style="color: white; background-color: black; font-size: 20px;">
+                <% if(mensaje){ %>
+                    <h2><%= mensaje %></h2>
+                <% } %>
+            </p>
+        </div>
+
+<%- include('partials/footer.ejs') %>
