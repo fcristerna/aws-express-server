@@ -1,0 +1,42 @@
+<%- include('partials/header.ejs')%>
+
+<body class = "bg-secundary container">
+    <div class="container">
+        <center>
+            <form action="/tabla" method="post">
+                <h2> Tabla de Multiplicar</h2> <br>
+                <label for="">Seleccionar</label>
+                <select name="tabla" id="">
+                    <option value="1">Uno</option>
+                    <option value="2">Dos</option>
+                    <option value="3">Tres</option>
+                    <option value="4">Cuatro</option>
+                    <option value="5">Cinco</option>
+                    <option value="6">Seis</option>
+                    <option value="7">Siete</option>
+                    <option value="8">Ocho</option>
+                    <option value="9">Nueve</option>
+                    <option value="10">Diez</option>
+                </select>
+                <br>
+            <button type="submit">Mostrar Tabla</button>
+            <a href="/tabla">
+                <button type="button">Limpiar</button>
+            </a>            </form>
+            <% if (typeof numero !== 'undefined') { %>
+
+                <hr>
+                <h3>Tabla del <%= numero %></h3>
+            
+                <% for(let i = 1; i <= 10; i++) { %>
+                    <p>
+                        <%= numero %> x <%= i %> = <%= numero * i %>
+                    </p>
+                <% } %>
+            
+            <% } %>
+        </center>
+    </div>
+</body>
+
+<%- include('partials/footer.ejs') %>

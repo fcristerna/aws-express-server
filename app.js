@@ -44,7 +44,3 @@ app.listen(PUERTO,()=>{
     console.log("Iniciar servidor...");
 
 })
-
-// peticion get
-
-

@@ -11,7 +11,8 @@ const partialsData = {
     titulo : [ "Home Page", "Listado Alumnos", "Nombre"],
     menu : [
         {texto: "API Alumnos", url:"/api/datos"},
-        {texto: "Nombre ", url:"/nombre"}
+        {texto: "Nombre ", url:"/nombre"},
+        {texto: "Tabla ", url:"/tabla"}
     ],
     year : new Date().getFullYear(),
     autor : "Fernando Cristerna"
@@ -41,7 +42,7 @@ router.get('/nombre', (req, res)=>{
 
 router.get('/registro', (req, res)=>{
     res.render('registro', {mensaje:""
-        
+
     });
 
 });
@@ -57,7 +58,21 @@ router.post('/registro', (req, res)=>{
     else mensaje = "Se registró con éxito";
     res.render('registro',{mensaje});
 
-})
+});
+
+router.get('/tabla', (req, res)=>{
+    res.locals.partials.id = 4;
+    const numero = req.query.tabla;
+    res.render('tabla', {numero});
+});
+
+router.post('/tabla', (req, res)=>{
+    res.locals.partials.id = 4;
+
+    const numero = req.body.tabla;
+
+    res.render('tabla', { numero });
+});
 
 // exportar el objeto router
 export default router;

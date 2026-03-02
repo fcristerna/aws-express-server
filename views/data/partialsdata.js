@@ -3,7 +3,9 @@ const partialsData = {
     menu : [
         {texto: "API Alumnos", url:"/api/datos"},
         {texto: "Nombre ", url:"/nombre"},
-        {texto: "Registro Usuarios", url: "/registro"}
+        {texto: "Registro Usuarios", url: "/registro"},
+        {texto: "Tabla ", url:"/tabla"}
+
     ],
     year : new Date().getFullYear(),
     autor : "Fernando Cristerna",
