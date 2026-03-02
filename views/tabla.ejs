@@ -3,7 +3,7 @@
 <body class = "bg-secundary container">
     <div class="container">
         <center>
-            <form action="/tabla" method="post">
+            <form id="tablaa" action="/tabla" method="post">
                 <h2> Tabla de Multiplicar</h2> <br>
                 <label for="">Seleccionar</label>
                 <select name="tabla" id="">
@@ -20,9 +20,8 @@
                 </select>
                 <br>
             <button type="submit">Mostrar Tabla</button>
-            <a href="/tabla">
-                <button type="button">Limpiar</button>
-            </a>            </form>
+            <button type="button" id="btnLimpiar">Limpiar</button>
+                    
             <% if (typeof numero !== 'undefined') { %>
 
                 <hr>
@@ -35,8 +34,10 @@
                 <% } %>
             
             <% } %>
+        </form>
         </center>
     </div>
+    <script src="/js/limpiar.js"></script>
 </body>
 
 <%- include('partials/footer.ejs') %>

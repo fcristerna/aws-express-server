@@ -63,7 +63,7 @@ router.post('/registro', (req, res)=>{
 router.get('/tabla', (req, res)=>{
     res.locals.partials.id = 4;
     const numero = req.query.tabla;
-    res.render('tabla', {numero});
+    res.render('tabla', {...partialsData, id:4, numero});
 });
 
 router.post('/tabla', (req, res)=>{
@@ -71,7 +71,7 @@ router.post('/tabla', (req, res)=>{
 
     const numero = req.body.tabla;
 
-    res.render('tabla', { numero });
+    res.render('tabla', { ...partialsData, id:4, numero });
 });
 
 // exportar el objeto router
