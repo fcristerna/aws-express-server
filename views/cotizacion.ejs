@@ -1,0 +1,57 @@
+<%- include('partials/header.ejs') %>
+<body class = "bg-secundary container">
+    <form action = "cotizacion" method = "post">
+        <label for = "">Folio</label>
+        <input type = "text" name = "folio" id = ""
+        value = "<%=cotizacion.folio || '' %>">
+
+        <label for = "">Descripcion</label>
+        <input type = "text" name = "descripcion" id = ""
+        value = "<%=cotizacion.descripcion || ''%>" >
+
+        <label for = "">Precio</label>
+        <input type = "text" name = "precio" id = ""
+        value = "<%=cotizacion.precio || ''%>">
+
+        <label for = "">Porcentaje de Pago Inicial</label>
+        <input type = "text" name = "porPagoInicial" id = ""
+        value = "<%=cotizacion.porPagoInicial || ''%>">
+
+        <label for = "">Plazos</label>
+        <select name = "plazos" id = "">
+            <option value="12" <%= cotizacion.plazos == 12 ? "selected" : "" %>>12 meses </option>
+            <option value = "24" <%= cotizacion.plazos == 24? "selected" : '' %>>24 meses </option>
+            <option value = "36" <%= cotizacion.plazos == 36? "selected" : '' %>>36 meses </option>
+            <option value = "48" <%= cotizacion.plazos == 48? "selected" : '' %>>48 meses </option>
+        </select>
+
+        <br>
+        <hr>
+
+        <button type="submit">Calcular</button> <br>
+        <center>
+            <h2>Calculos</h2>
+        </center>
+
+        <label for = "">Pago Inicial</label>
+        <input type = "text" name = "" id = ""
+        value="<%= cotizacion.pagoInicial() || '' %>" readonly>
+        <br>
+
+        <label for = "">Total a Financiar</label>
+        <input type = "text" name = "" id = ""
+        value="<%= cotizacion.totalFin() || '' %>" readonly>
+        <br>
+
+        <label for = "">Pago Mensual</label>
+        <input type = "text" name = "" id = ""
+        value="<%= cotizacion.pagoMensual() || '' %>" readonly>
+        <br>
+        <hr>
+
+    </form>
+
+
+</body>
+
+<%- include('partials/footer.ejs') %>

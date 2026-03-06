@@ -1,5 +1,6 @@
 import express from 'express'
 import fs from 'fs'
+import Cotizacion from "../models/Cotizacion.js"
 // definir el objeto router
 const router = express.Router();
 
@@ -72,6 +73,28 @@ router.post('/tabla', (req, res)=>{
     const numero = req.body.tabla;
 
     res.render('tabla', { ...partialsData, id:4, numero });
+});
+
+router.get('/cotizacion', (req, res)=>{
+    const cot = new Cotizacion("01", "ninguna",0,0,0);
+
+    res.locals.partials.id = 5;
+    res.render('cotizacion', {cotizacion:cot});
+});
+
+router.post('/cotizacion', (req, res)=>{
+    res.locals.partials.id = 5;
+    const {folio, descripcion, precio, porPagoInicial, plazos} = req.body
+    const cot = new Cotizacion (
+        folio,
+        descripcion,
+        parseInt(plazos),   
+        parseFloat(porPagoInicial),     
+        parseFloat(precio),
+
+    )
+
+    res.render('cotizacion', {cotizacion:cot});
 });
 
 // exportar el objeto router

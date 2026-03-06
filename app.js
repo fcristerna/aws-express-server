@@ -5,6 +5,7 @@ import path from 'path';
 import ejs from 'ejs';
 import { fileURLToPath } from 'url';
 import partialsData from './views/data/partialsdata.js';
+import Cotizacion from "./models/Cotizacion.js"
 
 // variables, objetos o constantes
 

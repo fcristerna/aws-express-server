@@ -4,8 +4,8 @@ const partialsData = {
         {texto: "API Alumnos", url:"/api/datos"},
         {texto: "Nombre ", url:"/nombre"},
         {texto: "Registro Usuarios", url: "/registro"},
-        {texto: "Tabla ", url:"/tabla"}
-
+        {texto: "Tabla ", url:"/tabla"},
+        {texto: "Cotizacion ", url:"/cotizacion"}
     ],
     year : new Date().getFullYear(),
     autor : "Fernando Cristerna",
